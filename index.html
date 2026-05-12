@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="three-bg" aria-hidden="true"></div>
+  <div class="content-shell">
+  <header class="header">
+    <div class="header__left">
+      <h1 class="header__title">Meridian</h1>
+
+    </div>
+    <div class="header__right">
+      <button id="favorites-filter" class="btn btn--icon" aria-label="Show favorites only" title="Show favorites only">
+        <span class="favorites-icon">&#9825;</span>
+      </button>
+      <button id="theme-toggle" class="btn btn--icon" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-icon">&#9789;</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="nationality-bar" id="nationality-bar">
+      <div class="nationality-bar__inner">
+        <div class="nationality-bar__prompt">
+          <span class="nationality-bar__icon">&#127760;</span>
+          <label for="nationality-select" class="nationality-bar__label">I'm a citizen of</label>
+        </div>
+        <select id="nationality-select" class="nationality-bar__select">
+          <option value="">Select your nationality</option>
+        </select>
+        <label class="nationality-bar__check" id="hide-ineligible-label" hidden>
+          <input type="checkbox" id="hide-ineligible">
+          <span>Hide ineligible</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrapper">
+        <span class="search-icon">&#128269;</span>
+        <input type="search" id="search-input" placeholder="Search countries..." aria-label="Search countries">
+      </div>
+      <button id="filter-toggle" class="btn btn--outline">
+        <span>&#9776;</span> Filters
+      </button>
+      <div class="sort-wrapper">
+        <label for="sort-select">Sort by</label>
+        <select id="sort-select">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="salary-asc">Salary (Low-High)</option>
+          <option value="salary-desc">Salary (High-Low)</option>
+          <option value="duration-desc">Duration (Longest)</option>
+          <option value="duration-asc">Duration (Shortest)</option>
+          <option value="col-asc">Cost of Living (Low first)</option>
+          <option value="col-desc">Cost of Living (High first)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="filters" id="filter-panel">
+      <div class="filters__body" id="filter-body" hidden>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-region">Region</label>
+          <select id="filter-region" class="filter-select">
+            <option value="">All regions</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-occupation">Occupation</label>
+          <select id="filter-occupation" class="filter-select">
+            <option value="">All occupations</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-col">Cost of Living</label>
+          <select id="filter-col" class="filter-select">
+            <option value="">Any cost</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Min. Salary (USD/mo)</label>
+          <div class="range-inputs">
+            <input type="number" id="filter-salary-min" placeholder="Min" min="0">
+            <span class="range-sep">&ndash;</span>
+            <input type="number" id="filter-salary-max" placeholder="Max" min="0">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Duration (months)</label>
+          <div class="range-inputs">
+            <input type="number" id="filter-duration-min" placeholder="Min" min="0">
+            <span class="range-sep">&ndash;</span>
+            <input type="number" id="filter-duration-max" placeholder="Max" min="0">
+          </div>
+        </div>
+        <button id="filter-clear" class="btn btn--text">Clear all</button>
+      </div>
+    </section>
+
+    <section class="top-picks" id="top-picks"></section>
+
+    <section class="compare-tray" id="compare-tray" hidden>
+      <div class="compare-tray__header">
+        <h2 class="compare-tray__title">Compare countries</h2>
+        <span class="compare-tray__hint">Select up to 3 countries below to compare side by side</span>
+        <button id="compare-clear" class="btn btn--text">Clear all</button>
+      </div>
+      <div class="compare-tray__body" id="compare-tray-body"></div>
+    </section>
+
+    <div class="results-meta" id="results-meta">
+      <span id="results-count"></span>
+    </div>
+
+    <div class="card-grid" id="card-grid"></div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No countries match your filters.</p>
+      <button class="btn btn--outline" id="empty-clear">Clear filters</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Data is for reference only. Always verify with official government sources before applying.</p>
+  </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="three-bg.js"></script>
+</body>
+</html>
